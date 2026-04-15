@@ -1,0 +1,151 @@
+/* Management surfaces: preserve component behavior and status semantics. */
+#app {
+  color: #303b30;
+  .el-dialog {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .el-dialog__header {
+    padding: 24px;
+    border-bottom: 1px solid #e8ece2;
+  }
+  .el-dialog__title {
+    color: #2e452e;
+    font-weight: 600;
+  }
+  .el-dialog__body {
+    padding: 24px;
+  }
+  .el-dialog__footer {
+    padding: 18px 24px;
+    border-top: 1px solid #eef0e9;
+  }
+  .el-input__inner,
+  .el-textarea__inner {
+    border-radius: 8px;
+    border-color: #dce2d6;
+  }
+  .el-input__inner:focus,
+  .el-textarea__inner:focus {
+    border-color: #56724b;
+  }
+  .el-button {
+    border-radius: 8px;
+  }
+  .el-button:focus-visible {
+    outline: 2px solid #344c33;
+    outline-offset: 3px;
+  }
+  .el-table th {
+    background: #f3f6ee;
+    color: #5b6955;
+    font-weight: 600;
+  }
+  .el-table td,
+  .el-table th.is-leaf {
+    border-bottom-color: #edf0e8;
+  }
+  .el-table .cell {
+    line-height: 24px;
+  }
+  .el-pagination {
+    padding-top: 20px;
+  }
+  .el-tag {
+    border-radius: 6px;
+  }
+}
+
+/* Stronger campus identity across the application shell. */
+#app .navbar {
+  background: #fffdf7;
+  border-bottom: 1px solid #dce5d7;
+  box-shadow: none;
+}
+#app .sidebar-container {
+  background: #193e32;
+}
+#app .sidebar-container .el-menu {
+  background: #193e32;
+}
+#app .sidebar-container .el-menu-item {
+  color: #cbd9ca;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+#app .sidebar-container .el-menu .router-link-active .el-menu-item {
+  background: #dceda5 !important;
+  color: #193e32 !important;
+  border-radius: 10px !important;
+}
+#app .sidebar-container .el-menu .router-link-active .el-menu-item span {
+  color: #193e32 !important;
+}
+#app .sidebar-container .el-menu .el-menu-item:hover {
+  background: #2c5141 !important;
+}
+#app .sidebar-container .el-menu .el-menu-item:hover span {
+  color: #fff !important;
+}
+#app .main-container {
+  background: #eff3ec;
+}
+#app .navbar .avatar-wrapper .el-button {
+  background: #e8efdc;
+  border-color: #d5e1c4;
+  color: #254330;
+}
+#app .el-button--primary {
+  background: #274e3b;
+  border-color: #274e3b;
+  color: #fff;
+}
+#app .el-button--primary:hover {
+  background: #39634b;
+  border-color: #39634b;
+}
+#app .el-button--primary.is-disabled {
+  background: #a7b7a4;
+  border-color: #a7b7a4;
+}
+#app .dashboard-container .container {
+  border-radius: 16px;
+  border: 1px solid #e1e8db;
+  box-shadow: 0 5px 18px rgba(24, 55, 32, 0.035);
+}
+#app .dashboard-container .homeTitle {
+  color: #234633;
+}
+#app .dashboard-container .overviewBox ul li {
+  background: #f0f5e8;
+  border-radius: 12px;
+}
+#app .dashboard-container .overviewBox ul li:first-child {
+  background: #244b38;
+  color: white;
+}
+#app .dashboard-container .overviewBox ul li:first-child p {
+  color: white;
+}
+#app .dashboard-container .overviewBox .num {
+  font-variant-numeric: tabular-nums;
+  font-size: 32px;
+}
+#app .shops-page .heading {
+  background: #234b37;
+  color: #fff;
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+#app .shops-page .heading h2 {
+  color: #fff;
+}
+#app .shops-page .heading p {
+  color: #d2e0cb;
+}
+#app .shops-page .heading .el-button--primary {
+  background: #dceda5;
+  color: #24452e;
+  border-color: #dceda5;
+}

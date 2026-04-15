@@ -1,0 +1,26 @@
+**/node_modules/
+**/target/
+**/dist/
+**/unpackage/
+**/.DS_Store
+**/.idea/
+**/application-dev.yml
+**/application-local.yml
+**/.env
+**/.env.local
+**/project.private.config.json
+
+.local-backups/
+
+# Local merchant-uploaded image data
+take-out-backend/uploads/
+
+**/.env.*.local
+**/*.pem
+**/*.p12
+**/*.key
+**/*.log
+**/report.*.json
+**/application-private.yml
+**/admin-init.sql
+graphify-out/

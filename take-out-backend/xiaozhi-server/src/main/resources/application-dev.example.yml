@@ -1,0 +1,32 @@
+# 复制为 application-dev.yml 并填写本地配置；不要提交真实密码或密钥。
+xiaozhi:
+  upload-storage: local
+  jwt:
+    admin-secret-key: ${JWT_ADMIN_SECRET}
+    user-secret-key: ${JWT_USER_SECRET}
+  payment:
+    mode: mock # Only the dev profile permits simulated payments.
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost
+    port: 3306
+    database: xiaozhi_take_out
+    username: root
+    password: ${MYSQL_PASSWORD:}
+  redis:
+    host: localhost
+    port: 6379
+    database: 1
+  alioss:
+    endpoint: ${OSS_ENDPOINT:oss-cn-hangzhou.aliyuncs.com}
+    access-key-id: ${OSS_ACCESS_KEY_ID:}
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET:}
+    bucket-name: ${OSS_BUCKET:}
+  wechat:
+    appid: ${WECHAT_APP_ID:}
+    secret: ${WECHAT_APP_SECRET:}
+    mchid: ${WECHAT_MCH_ID:}
+    mchSerialNo: ${WECHAT_MCH_SERIAL_NO:}
+    apiV3Key: ${WECHAT_API_V3_KEY:}
+    notifyUrl: ${WECHAT_NOTIFY_URL:}
+    refundNotifyUrl: ${WECHAT_REFUND_NOTIFY_URL:}

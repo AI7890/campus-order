@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xiaozhi.mapper.DishFlavorMapper">
+
+    <insert id="insertBatch" parameterType="java.util.List">
+        insert into dish_flavor (shop_id, dish_id, name, value) values
+        <foreach collection="flavors" item="df" separator=",">
+            (${@com.xiaozhi.context.ShopContext@requiredId()}, #{df.dishId}, #{df.name}, #{df.value})
+        </foreach>
+    </insert>
+    <delete id="deleteFlavorByDishIds" parameterType="java.util.List">
+        delete from dish_flavor where shop_id = ${@com.xiaozhi.context.ShopContext@requiredId()} and
+        dish_id in
+            <foreach collection="dishIds" item="dishId" open="(" close=")" separator=",">
+                #{dishId}
+            </foreach>
+    </delete>
+    <select id="selectByDishId" resultType="com.xiaozhi.entity.DishFlavor">
+        select * from dish_flavor where shop_id = ${@com.xiaozhi.context.ShopContext@requiredId()}
+        and  dish_id = #{dishId}
+    </select>
+</mapper>

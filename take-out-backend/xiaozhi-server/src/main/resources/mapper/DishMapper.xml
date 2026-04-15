@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xiaozhi.mapper.DishMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into dish (shop_id, name,
+                          category_id,
+                          image,
+                          price,
+                          description,
+                          status,
+                          create_time,
+                          update_time)
+                    values (${@com.xiaozhi.context.ShopContext@requiredId()}, #{name},
+                            #{categoryId},
+                            #{image},
+                            #{price},
+                            #{description},
+                            #{status},
+                            #{createTime},
+                            #{updateTime})
+    </insert>
+    <update id="update">
+        update dish
+            <set>
+                <if test="name != null and name != ''">name = #{name},</if>
+                <if test="categoryId != null">category_id = #{categoryId},</if>
+                <if test="image != null and image != ''">image = #{image},</if>
+                <if test="price != null">price = #{price},</if>
+                <if
+        test="description != null and description != ''"
+      >description = #{description},</if>
+                <if test="status != null">status = #{status},</if>
+                <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where shop_id = ${@com.xiaozhi.context.ShopContext@requiredId()} and  id = #{id}
+    </update>
+    <delete id="deleteDishByDishIds" parameterType="java.util.List">
+        delete from dish where shop_id = ${@com.xiaozhi.context.ShopContext@requiredId()} and  id in
+            <foreach collection="dishIds" item="dishId" open="(" close=")" separator=",">
+                #{dishId}
+            </foreach>
+
+    </delete>
+
+    <!--菜品分页查询-->
+    <select id="selectList" resultType="com.xiaozhi.vo.DishVO">
+        select d.*, c.name as categoryName from dish d left join category c on d.category_id = c.id
+        <where>
+            d.shop_id = ${@com.xiaozhi.context.ShopContext@requiredId()} 
+            <if test="categoryId != null">
+                and d.category_id = #{categoryId}
+            </if>
+            <if test="name != null and name != ''">
+                and d.name like concat('%', #{name}, '%')
+            </if>
+            <if test="status != null">
+                and d.status = #{status}
+            </if>
+        </where>
+        order by d.update_time desc
+    </select>
+    <!--根据分类id查询起售中的菜品-->
+    <select id="list" resultType="com.xiaozhi.entity.Dish">
+        select * from dish
+        where shop_id = ${@com.xiaozhi.context.ShopContext@requiredId()} and  status = 1
+        <if test="categoryId != null">and category_id = #{categoryId}</if>
+    </select>
+
+    <select id="countByMap" resultType="java.lang.Integer">
+        select count(id) from dish
+        <where>
+            shop_id = ${@com.xiaozhi.context.ShopContext@requiredId()} 
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="categoryId != null">
+                and category_id = #{categoryId}
+            </if>
+        </where>
+    </select>
+</mapper>

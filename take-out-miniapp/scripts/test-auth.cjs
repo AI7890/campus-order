@@ -1,0 +1,20 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const read=p=>fs.readFileSync(__dirname+'/../'+p,'utf8').replace(/^import .*$/mg,'');
+const stateContext={Vue:{use(){}},Vuex:{Store:class{constructor(c){Object.assign(this,c)}}}};
+vm.createContext(stateContext);vm.runInContext(read('store/index.js').replace('export default store','globalStore = store'),stateContext);
+const store=stateContext.globalStore;store.commit=(name,value)=>store.mutations[name](store.state,value);
+Object.assign(store.state,{token:'old',userId:1,orderListData:[{id:1}],addressData:{id:2}});store.commit('resetSession');assert.equal(store.state.token,'');assert.equal(store.state.orderListData.length,0);assert.equal(Object.keys(store.state.addressData).length,0);
+let route='pages/index/index', redirects=0, handlers={},hook;
+const c={store,getCurrentPages:()=>[{route}],uni:{reLaunch(o){redirects++;route=o.url.slice(1);o.complete&&o.complete()},addInterceptor(n,h){handlers[n]=h}}};vm.createContext(c);vm.runInContext(read('utils/auth.js').replace(/export function/g,'function'),c);
+c.installAuth({mixin(h){hook=h}});assert.equal(c.requireLogin(),false);assert.equal(route,'pages/login/index');assert.equal(redirects,1);c.requireLogin();assert.equal(redirects,1);assert.equal(handlers.navigateTo.invoke({url:'/pages/my/my'}),false);
+store.state.token='new';store.state.userId=2;assert.equal(c.requireLogin(),true);route='pages/my/my';c.logout();assert.equal(route,'pages/login/index');assert.equal(store.state.userId,'');
+console.log('PASS: session reset, login redirect, navigation guard, logout and redirect deduplication');
+let opts,requests=0,expired=0;
+const r={store,baseUrl:'http://local',releaseConfigError:()=>'',setTimeout,clearTimeout,requireLogin:()=>!!store.state.token,logout:()=>{expired++;store.commit('resetSession')},uni:{request(o){requests++;opts=o;return {abort(){}}}}};vm.createContext(r);vm.runInContext(read('utils/request.js').replace('export function','function'),r);
+(async()=>{
+ await assert.rejects(r.request({url:'/user/dish/list'}));assert.equal(requests,0);
+ store.state.token='a';store.state.selectedShop={id:1};const p=r.request({url:'/user/dish/list'});store.state.token='b';opts.success({statusCode:200,data:{code:1}});await assert.rejects(p,e=>e.msg.includes('状态已变化'));
+ const q=r.request({url:'/user/dish/list'});opts.success({statusCode:401});await assert.rejects(q,e=>e.msg.includes('过期'));assert.equal(expired,1);assert.equal(store.state.token,'');
+ const login=r.request({url:'/user/user/login'});opts.success({statusCode:200,data:{code:1,data:{token:'new'}}});await login;
+ console.log('PASS: blocked anonymous requests, stale response rejection, 401 logout and public login');
+})().catch(e=>{console.error(e);process.exitCode=1});

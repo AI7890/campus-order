@@ -1,0 +1,8 @@
+**/target/
+.idea
+*.iml
+*.class
+*Test.java
+**/test/
+# Keep profile authorization regression tests in version control
+!xiaozhi-server/src/test/java/com/xiaozhi/controller/user/UserProfileControllerTest.java

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xiaozhi.mapper.OrderDetailMapper">
+
+    <insert id="insertBatch" parameterType="java.util.List">
+        insert into order_detail (shop_id, order_id, dish_id, setmeal_id, name, dish_flavor, number,
+        amount, image)
+            values
+        <foreach collection="orderDetailList" item="item" separator=",">
+            (${@com.xiaozhi.context.ShopContext@requiredId()}, #{item.orderId}, #{item.dishId},
+            #{item.setmealId}, #{item.name}, #{item.dishFlavor}, #{item.number}, #{item.amount},
+            #{item.image})
+        </foreach>
+    </insert>
+    <select id="listTop10ByTime" resultType="com.xiaozhi.dto.GoodsSalesDTO">
+        select
+        od.name,
+        sum(od.number) as number
+        from
+        order_detail od
+        inner join
+        orders o on od.order_id = o.id
+        where od.shop_id = ${@com.xiaozhi.context.ShopContext@requiredId()} and
+        (${@com.xiaozhi.context.ShopContext@userId()} = 0 or exists (select 1 from orders own_order
+        where own_order.id=od.order_id and
+        own_order.user_id=${@com.xiaozhi.context.ShopContext@userId()})) and
+        o.status = 5
+        <if test="startTime != null">
+            and o.order_time &gt;= #{startTime}
+        </if>
+        <if test="endTime != null">
+            and o.order_time &lt;= #{endTime}
+        </if>
+        group by
+        od.name
+        order by
+        number desc
+        limit 10
+    </select>
+
+
+</mapper>

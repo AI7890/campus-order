@@ -1,0 +1,69 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+  main:
+    allow-circular-references: true
+  datasource:
+    druid:
+      driver-class-name: ${xiaozhi.datasource.driver-class-name}
+      url: jdbc:mysql://${xiaozhi.datasource.host}:${xiaozhi.datasource.port}/${xiaozhi.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${xiaozhi.datasource.username}
+      password: ${xiaozhi.datasource.password}
+  redis:
+    host: ${xiaozhi.redis.host}
+    port: ${xiaozhi.redis.port}
+    #password: ${xiaozhi.redis.password}
+    database: ${xiaozhi.redis.database}
+mybatis:
+  #mapper配置文件
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.xiaozhi.entity
+  configuration:
+    #开启驼峰命名
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com:
+      xiaozhi:
+        mapper: info
+        service: info
+        controller: info
+
+xiaozhi:
+  jwt:
+    # 设置jwt签名加密时使用的秘钥
+    admin-secret-key: ${JWT_ADMIN_SECRET}
+    # 设置jwt过期时间，单位毫秒
+    admin-ttl: 86400000   # 1天
+    # 设置前端传递过来的令牌名称
+    admin-token-name: token
+    user-secret-key: ${JWT_USER_SECRET}
+    user-ttl: 86400000   # 1天
+    user-token-name: authentication
+
+  alioss:
+  # 阿里云OSS配置
+    endpoint: ${xiaozhi.alioss.endpoint}
+    access-key-id: ${xiaozhi.alioss.access-key-id}
+    access-key-secret: ${xiaozhi.alioss.access-key-secret}
+    bucket-name: ${xiaozhi.alioss.bucket-name}
+
+  wechat:
+    appid: ${xiaozhi.wechat.appid}
+    secret: ${xiaozhi.wechat.secret}
+    mchid: ${xiaozhi.wechat.mchid}
+    mchSerialNo: ${xiaozhi.wechat.mchSerialNo}
+    #privateKeyFilePath: ${xiaozhi.wechat.privateKeyFilePath}
+    apiV3Key: ${xiaozhi.wechat.apiV3Key}
+    #weChatPayCertFilePath: ${xiaozhi.wechat.weChatPayCertFilePath}
+    notifyUrl: ${xiaozhi.wechat.notifyUrl}
+    refundNotifyUrl: ${xiaozhi.wechat.refundNotifyUrl}
+
+  ai:
+    api-key: ${DASHSCOPE_API_KEY:}
+    base-url: ${QWEN_BASE_URL:}
+    model: ${QWEN_MODEL:qwen-plus}

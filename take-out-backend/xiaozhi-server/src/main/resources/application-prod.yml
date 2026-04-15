@@ -1,0 +1,50 @@
+# Production never inherits development credentials. Set SPRING_PROFILES_ACTIVE=prod.
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+spring:
+  datasource:
+    druid:
+      url: ${DB_URL}
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  redis:
+    password: ${REDIS_PASSWORD}
+xiaozhi:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  redis:
+    host: ${REDIS_HOST}
+    port: ${REDIS_PORT:6379}
+    database: ${REDIS_DATABASE:1}
+  jwt:
+    admin-secret-key: ${JWT_ADMIN_SECRET}
+    user-secret-key: ${JWT_USER_SECRET}
+  upload-storage: oss
+  upload-dir: ${UPLOAD_DIR:/var/lib/xiaozhi/uploads}
+  alioss:
+    endpoint: ${OSS_ENDPOINT}
+    bucket-name: ${OSS_BUCKET}
+    access-key-id: ${OSS_ACCESS_KEY_ID}
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET}
+  wechat:
+    appid: ${WECHAT_APP_ID}
+    secret: ${WECHAT_APP_SECRET}
+    mchid: ${WECHAT_MCH_ID:}
+    mchSerialNo: ${WECHAT_MCH_SERIAL_NO:}
+    apiV3Key: ${WECHAT_PAY_API_V3_KEY:}
+    notifyUrl: ${WECHAT_PAY_NOTIFY_URL:}
+    refundNotifyUrl: ${WECHAT_REFUND_NOTIFY_URL:}
+  payment:
+    mode: disabled
+knife4j:
+  production: true
+
+springfox:
+  documentation:
+    enabled: false
